@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>South Surma Association of Michigan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #1a5c38;
+      --green2: #2d8653;
+      --gold:   #c8922a;
+      --gold2:  #e8b84b;
+      --cream:  #fdf8ee;
+      --dark:   #0f2d1e;
+      --text:   #2a3d30;
+      --muted:  #6b7f6f;
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.35);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg,var(--gold),var(--gold2));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem; color: var(--dark); font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      font-weight: 800; font-size: .95rem;
+      color: var(--white); letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .nav-title span { color: var(--gold2); font-size: .75rem; display: block; font-weight: 400; }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none; font-size: .85rem; font-weight: 600;
+      letter-spacing: .04em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold2); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(15,45,30,.92) 0%, rgba(26,92,56,.8) 60%, rgba(200,146,42,.2) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Bangladesh.svg/1280px-Flag_of_Bangladesh.svg.png') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(200,146,42,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* geometric ornament */
+    .hero-ornament {
+      width: 220px; height: 220px;
+      border: 2px solid rgba(200,146,42,.35);
+      border-radius: 50%;
+      position: absolute; top: 10%; right: 8%;
+      animation: spin 30s linear infinite;
+      opacity: .5;
+    }
+    .hero-ornament::after {
+      content: '';
+      position: absolute; inset: 12px;
+      border: 1px solid rgba(200,146,42,.5);
+      border-radius: 50%;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,146,42,.2);
+      border: 1px solid rgba(200,146,42,.5);
+      color: var(--gold2);
+      font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: var(--gold2);
+      line-height: 1.2;
+      margin-bottom: .5rem;
+      animation: fadeUp .9s ease .1s both;
+    }
+    .hero-title {
+      font-size: clamp(1.7rem, 4.5vw, 3rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.15;
+      animation: fadeUp .9s ease .2s both;
+    }
+    .hero-title em {
+      font-style: normal; color: var(--gold2);
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1rem; color: rgba(255,255,255,.7);
+      max-width: 540px; line-height: 1.7;
+      animation: fadeUp .9s ease .3s both;
+    }
+    .hero-btns {
+      margin-top: 2.4rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .9s ease .45s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg,var(--gold),var(--gold2));
+      color: var(--dark); font-weight: 800; font-size: .9rem;
+      padding: .75rem 2rem; border-radius: 3rem; border: none;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(200,146,42,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,146,42,.55); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white); font-weight: 700; font-size: .9rem;
+      padding: .75rem 2rem; border-radius: 3rem;
+      border: 1.5px solid rgba(255,255,255,.45);
+      cursor: pointer; text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold2); color: var(--gold2); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(255,255,255,.4); font-size: .7rem; letter-spacing: .1em;
+      text-transform: uppercase; animation: fadeIn 1s ease 1s both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(.6)} }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+    .section-inner {
+      max-width: 1080px; margin: 0 auto;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--gold); font-size: .7rem; font-weight: 800;
+      letter-spacing: .18em; text-transform: uppercase;
+      border-bottom: 2px solid var(--gold); padding-bottom: 2px;
+      margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--dark); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-heading span { color: var(--green2); }
+    .section-lead {
+      font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.75;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; margin-top: 3rem;
+    }
+    .about-text p {
+      font-size: .97rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--cream);
+      border-radius: 1rem; padding: 1.5rem;
+      border-left: 3px solid var(--green2);
+      transition: transform .2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-number {
+      font-size: 2.2rem; font-weight: 800; color: var(--green);
+      font-family: 'Amiri', serif; line-height: 1;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .3rem; font-weight: 600; }
+
+    /* ── MISSION ── */
+    #mission {
+      background: linear-gradient(135deg, var(--dark) 0%, #163d27 100%);
+      position: relative; overflow: hidden;
+    }
+    #mission::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,146,42,.12) 0%, transparent 70%);
+    }
+    #mission .section-heading { color: var(--white); }
+    #mission .section-tag { color: var(--gold2); border-color: var(--gold2); }
+    #mission .section-lead { color: rgba(255,255,255,.6); }
+
+    .pillars {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .pillar {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 1.2rem; padding: 2rem 1.5rem;
+      transition: background .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .pillar::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg,var(--gold),var(--gold2));
+    }
+    .pillar:hover { background: rgba(255,255,255,.09); transform: translateY(-4px); }
+    .pillar-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .pillar-title { font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: .6rem; }
+    .pillar-text { font-size: .85rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+    /* ── EVENTS ── */
+    #events { background: var(--cream); }
+    .events-grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .event-card {
+      background: var(--white);
+      border-radius: 1.2rem; overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 36px rgba(0,0,0,.12); }
+    .event-banner {
+      height: 90px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+    }
+    .event-body { padding: 1.4rem; }
+    .event-date {
+      font-size: .7rem; font-weight: 800; color: var(--gold);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem;
+    }
+    .event-name { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: .4rem; }
+    .event-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── LEADERSHIP ── */
+    #leadership { background: var(--white); }
+    .board-grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .board-card {
+      text-align: center; padding: 1.5rem 1rem;
+      border-radius: 1.2rem;
+      transition: background .2s, transform .2s;
+    }
+    .board-card:hover { background: var(--cream); transform: translateY(-4px); }
+    .board-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg,var(--green),var(--green2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--white); font-weight: 800;
+      margin: 0 auto 1rem;
+      font-family: 'Amiri', serif;
+    }
+    .board-name { font-size: .95rem; font-weight: 800; color: var(--dark); }
+    .board-role { font-size: .78rem; color: var(--gold); font-weight: 700; margin-top: .2rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(160deg,var(--green) 0%,var(--dark) 100%);
+    }
+    #contact .section-heading { color: var(--white); }
+    #contact .section-tag { color: var(--gold2); border-color: var(--gold2); }
+    #contact .section-lead { color: rgba(255,255,255,.6); max-width: 100%; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      margin-top: 3rem; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: .75rem;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-detail { color: rgba(255,255,255,.8); }
+    .contact-detail strong { display: block; color: var(--white); font-size: .85rem; margin-bottom: .2rem; }
+    .contact-detail span { font-size: .9rem; }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    form input, form textarea, form select {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--white); padding: .85rem 1.1rem;
+      border-radius: .75rem; font-family: 'Nunito',sans-serif;
+      font-size: .9rem; outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    form input::placeholder, form textarea::placeholder { color: rgba(255,255,255,.4); }
+    form input:focus, form textarea:focus {
+      border-color: var(--gold2); background: rgba(255,255,255,.15);
+    }
+    form textarea { min-height: 120px; resize: vertical; }
+    form button {
+      background: linear-gradient(135deg,var(--gold),var(--gold2));
+      color: var(--dark); font-weight: 800; font-size: .95rem;
+      padding: .9rem; border-radius: .75rem; border: none; cursor: pointer;
+      transition: opacity .2s, transform .2s;
+      font-family: 'Nunito',sans-serif;
+    }
+    form button:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.45);
+      text-align: center; padding: 2rem 1.5rem;
+      font-size: .8rem; line-height: 1.8;
+    }
+    footer span { color: var(--gold2); }
+
+    /* ── DIVIDER ORNAMENT ── */
+    .ornament-divider {
+      text-align: center; margin: 1.5rem 0 0;
+      color: var(--gold); font-size: 1.2rem; letter-spacing: .5rem; opacity: .5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-ornament { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">ص س</div>
+    <div class="nav-title">
+      South Surma Association
+      <span>of Michigan &nbsp;·&nbsp; দক্ষিণ সুরমা</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#mission">Mission</a>
+    <a href="#events">Events</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-badge">Est. 2016 &nbsp;·&nbsp; Michigan, USA</div>
+  <div class="hero-arabic">দক্ষিণ সুরমা</div>
+  <h1 class="hero-title">
+    South Surma Association
+    <em>of Michigan</em>
+  </h1>
+  <p class="hero-sub">
+    Uniting the people of Dakshin Surma, Sylhet in the Great Lakes State —
+    celebrating our heritage, serving our community, and building a brighter future together.
+  </p>
+  <div class="hero-btns">
+    <a href="#about" class="btn-primary">Discover More</a>
+    <a href="#contact" class="btn-outline">Join Us</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-heading">Rooted in <span>Sylhet</span>,<br/>Growing in Michigan</h2>
+    <p class="section-lead">
+      A nonprofit community organization proudly representing families from Dakshin Surma Upazila, Sylhet, Bangladesh,
+      now calling Michigan home.
+    </p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          The South Surma Association of Michigan (SSAM) was incorporated in 2016 as a domestic nonprofit
+          corporation, bringing together Bangladeshi families with roots in the Dakshin Surma Upazila of
+          Sylhet Division.
+        </p>
+        <p>
+          South Surma is a historic upazila in Sylhet District, Bangladesh, bound by the Surma River and rich
+          in cultural heritage dating back centuries. Our association carries that proud legacy to the heartland
+          of Michigan.
+        </p>
+        <p>
+          From Hamtramck and Detroit to Warren and Dearborn, our members span metro Detroit's thriving
+          Bangladeshi diaspora. We organize cultural events, provide community support, and preserve the
+          traditions, language, and values of our homeland.
+        </p>
+        <div class="ornament-divider">✦ ✦ ✦</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">2016</div>
+          <div class="stat-label">Year Founded in Michigan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">187 km²</div>
+          <div class="stat-label">Area of South Surma, Sylhet</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">253K+</div>
+          <div class="stat-label">Population of Dakshin Surma</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">15K+</div>
+          <div class="stat-label">Bangladeshis in Michigan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section">
+  <div class="section-inner">
+    <div class="section-tag">What We Stand For</div>
+    <h2 class="section-heading">Our <span style="color:var(--gold2)">Mission &amp; Values</span></h2>
+    <p class="section-lead">
+      We are dedicated to preserving culture, fostering unity, and empowering the South Surma community across Michigan.
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-title">Community Unity</div>
+        <div class="pillar-text">Building strong bonds among families from South Surma, regardless of background or generation, in a welcoming and inclusive environment.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <div class="pillar-title">Cultural Heritage</div>
+        <div class="pillar-text">Celebrating Sylheti traditions, language, music, and cuisine — ensuring our rich heritage lives on for generations born in Michigan.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📚</div>
+        <div class="pillar-title">Education &amp; Empowerment</div>
+        <div class="pillar-text">Supporting youth through scholarships, mentoring, and language programs so the next generation can thrive academically and professionally.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🕌</div>
+        <div class="pillar-title">Faith &amp; Values</div>
+        <div class="pillar-text">Honoring the spiritual traditions of our community, fostering respect and understanding across all members of our diverse association.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🆘</div>
+        <div class="pillar-title">Community Support</div>
+        <div class="pillar-text">Assisting newly arrived families to settle in Michigan, providing guidance, resources, and a welcoming network from day one.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌉</div>
+        <div class="pillar-title">Civic Engagement</div>
+        <div class="pillar-text">Representing South Surma families in Michigan's civic life — encouraging participation, advocacy, and connection with local government.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Upcoming &amp; Annual</div>
+    <h2 class="section-heading">Community <span>Events &amp; Celebrations</span></h2>
+    <p class="section-lead">
+      From Eid gatherings to Pohela Boishakh, we celebrate together as one family throughout the year.
+    </p>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🌙</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; Spring</div>
+          <div class="event-name">Eid-ul-Fitr Celebration</div>
+          <div class="event-desc">A grand gathering to celebrate Eid with feasts, prayers, and joyful reunions across the Michigan Bangladeshi community.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#fff8e1,#ffe082)">🌸</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; April</div>
+          <div class="event-name">Pohela Boishakh</div>
+          <div class="event-desc">Bangla New Year festivities filled with traditional music, dance, food, and the vibrant colors of our Sylheti culture.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">🏏</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; Summer</div>
+          <div class="event-name">Cricket &amp; Picnic Day</div>
+          <div class="event-desc">A beloved summer tradition: cricket tournaments, outdoor games, and a community picnic for all ages and families.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">🇧🇩</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; December</div>
+          <div class="event-name">Victory Day Gala</div>
+          <div class="event-desc">Honoring Bangladesh's Independence Day with cultural performances, speeches, and a gala dinner celebrating our nation's spirit.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2)">🎓</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; August</div>
+          <div class="event-name">Youth Scholarship Night</div>
+          <div class="event-desc">Recognizing academic excellence in our youth with awards, mentorship introductions, and a celebration of future leaders.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">🎵</div>
+        <div class="event-body">
+          <div class="event-date">Annual &nbsp;·&nbsp; Winter</div>
+          <div class="event-name">Cultural Evening</div>
+          <div class="event-desc">An evening of Sylheti folk songs, Bangla music performances, poetry, and storytelling celebrating our ancestral homeland.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Our Board</div>
+    <h2 class="section-heading">Association <span>Leadership</span></h2>
+    <p class="section-lead">
+      Dedicated volunteers and community leaders who serve the South Surma Association of Michigan with pride.
+    </p>
+    <div class="board-grid">
+      <div class="board-card">
+        <div class="board-avatar">P</div>
+        <div class="board-name">President</div>
+        <div class="board-role">Association President</div>
+      </div>
+      <div class="board-card">
+        <div class="board-avatar">VP</div>
+        <div class="board-name">Vice President</div>
+        <div class="board-role">Vice President</div>
+      </div>
+      <div class="board-card">
+        <div class="board-avatar">S</div>
+        <div class="board-name">General Secretary</div>
+        <div class="board-role">Secretary</div>
+      </div>
+      <div class="board-card">
+        <div class="board-avatar">T</div>
+        <div class="board-name">Treasurer</div>
+        <div class="board-role">Finance & Treasurer</div>
+      </div>
+      <div class="board-card">
+        <div class="board-avatar">C</div>
+        <div class="board-name">Cultural Chair</div>
+        <div class="board-role">Cultural Affairs</div>
+      </div>
+      <div class="board-card">
+        <div class="board-avatar">Y</div>
+        <div class="board-name">Youth Director</div>
+        <div class="board-role">Youth & Education</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;color:var(--muted);font-size:.85rem;">
+      Contact us to learn more about our current board members or to get involved.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-heading">Connect With <span style="color:var(--gold2)">Our Community</span></h2>
+    <p class="section-lead">
+      Whether you're from South Surma or simply want to join our vibrant community in Michigan — we'd love to hear from you.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <strong>Location</strong>
+            <span>Metro Detroit Area, Michigan, USA</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <span>info@southsurma-michigan.org</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <strong>Phone</strong>
+            <span>(313) 000-0000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏛️</div>
+          <div class="contact-detail">
+            <strong>Registration</strong>
+            <span>Michigan Domestic Nonprofit Corporation<br/>Est. January 2016</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-detail">
+            <strong>Origin</strong>
+            <span>Dakshin Surma Upazila, Sylhet District, Bangladesh</span>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="return false;">
+        <input type="text" placeholder="Your Full Name" />
+        <input type="email" placeholder="Email Address" />
+        <input type="tel" placeholder="Phone Number (optional)" />
+        <textarea placeholder="Your message or inquiry..."></textarea>
+        <button type="submit">Send Message ✉️</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span>South Surma Association of Michigan</span> &nbsp;·&nbsp; দক্ষিণ সুরমা উপজেলা সমিতি, মিশিগান<br/>
+    A Michigan Nonprofit Corporation &nbsp;·&nbsp; Serving the Bangladeshi Community Since 2016
+  </p>
+  <p style="margin-top:.5rem;">
+    Proudly representing the people of <span>Dakshin Surma, Sylhet, Bangladesh</span> in Michigan, USA.
+  </p>
+</footer>
+
+</body>
+</html>
